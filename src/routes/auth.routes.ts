@@ -1,0 +1,25 @@
+import { Router } from "express";
+import { registerController } from "../controller/auth/register.controller";
+import { loginController } from "../controller/auth/login.controller";
+import validateBody from "../middleware/zod.middleware";
+import { loginSchema, registerSchema } from "../types/validation";
+
+export const authRoutes = Router()
+
+authRoutes
+    .route("/register")
+    .post(
+        validateBody(registerSchema),
+        registerController
+    )
+
+
+authRoutes
+    .route("/login")
+    .post(validateBody(loginSchema),
+        loginController
+    )
+
+authRoutes.route("/logout").get((req,res)=>{
+    res.clearCookie("token")
+})
