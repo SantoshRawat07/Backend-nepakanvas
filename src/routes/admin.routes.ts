@@ -1,7 +1,7 @@
 
 import { Router } from "express";
 import { listOrdersController } from "../controller/admin/listOrders.controller";
-import { ordermailController } from "../controller/admin/order.mail.contreoller";
+import { ordermailController } from "../controller/admin/order.mail.controller";
 
 
 export const adminRoutes = Router()
