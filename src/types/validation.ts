@@ -35,8 +35,8 @@ export const postSchema = z.object({
 })
 
 export const commentSchema = z.object( {
-    user: z.string(),
     text: z.string(),
+    postId:z.string()
 })
 
 
