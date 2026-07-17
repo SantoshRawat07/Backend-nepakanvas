@@ -15,17 +15,28 @@ export const form2Schema = z.object({
     Size: z.string(),
     Budget: z.coerce.number(),
     Deadline: z.coerce.date(),
-    Descriptions:z.string(),
+    Descriptions: z.string(),
 })
 
 export const loginSchema = z.object({
-    email:z.email(),
-    password:z.string()
+    email: z.email(),
+    password: z.string()
 })
 
 export const registerSchema = z.object({
-    email:z.email(),
-    password:z.string(),
-    userName:z.string()
+    email: z.email(),
+    password: z.string(),
+    userName: z.string()
 })
+
+export const postSchema = z.object({
+    title: z.string(),
+    content: z.string()
+})
+
+export const commentSchema = z.object( {
+    user: z.string(),
+    text: z.string(),
+})
+
 
