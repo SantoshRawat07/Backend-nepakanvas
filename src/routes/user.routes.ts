@@ -4,7 +4,8 @@ import validateBody from "../middleware/zod.middleware";
 import { commentSchema, form1Schema, form2Schema } from "../types/validation";
 import { storage } from "../utils/Multer";
 import { createOrderController } from "../controller/user/create_order.controller";
-import { commentController } from "../controller/user/comment.controller";
+import { commentController, likeController } from "../controller/user/comment.controller";
+import { getAllPosts } from "../controller/user/viewpost.controller";
 
 
 export const userRoutes = Router()
@@ -30,3 +31,15 @@ userRoutes
         validateBody(commentSchema),
         commentController
     )
+
+
+userRoutes
+    .route("/likes")
+    .post(likeController)
+
+
+    
+userRoutes
+    .route("/all-post")
+    .get(getAllPosts)
+
