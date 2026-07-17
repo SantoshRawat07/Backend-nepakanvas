@@ -1,21 +1,16 @@
 
 
 import { Request, Response } from "express";
-import nodemailer from "nodemailer";
+
 import asyncHandler from "../../utils/AsyncHandler";
 import sendResponse from "../../utils/AppRes";
+import { transporter } from "../../utils/Mail";
+
+
 
 export const mailController = asyncHandler(
     async (req: Request, res: Response) => {
         const { Name, Email, Phone, Subject, Other, Message } = req.body;
-
-        const transporter = nodemailer.createTransport({
-            service: "gmail",
-            auth: {
-                user: process.env.EMAIL_USER,
-                pass: process.env.EMAIL_PASS,
-            },
-        });
 
         await transporter.sendMail({
             from: `"Portfolio Contact Form" <${process.env.EMAIL_USER}>`,

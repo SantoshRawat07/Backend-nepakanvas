@@ -8,7 +8,7 @@ const validateBody = (schema: ZodObject) =>
         if (!result.success) {
             return next(result.error)
         }
-        req.body = result.data
+        Object.assign(req.body, result.data);
         return next()
     }
 
