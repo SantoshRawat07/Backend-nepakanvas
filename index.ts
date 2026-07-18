@@ -8,7 +8,7 @@ app.use(ErrorMiddleware)
 
 mongoose.connect(process.env.MONGO_URI!).then(() => {
 
-    const PORT = 3000
+    const PORT = 5000
     app.listen(PORT, () => {
         console.log("server running!!")
     })

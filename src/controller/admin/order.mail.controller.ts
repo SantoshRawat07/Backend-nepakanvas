@@ -8,11 +8,8 @@ export const ordermailController = async (userdata: IOrders): Promise<void> => {
       month: "long",
       day: "numeric",
     });
-    
-    const formattedBudget = new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-    }).format(userdata.Budget);
+
+    const formattedBudget = `Rs ${new Intl.NumberFormat("en-IN").format(userdata.Budget)}`;
 
     const imageArray = userdata.photos?.photo || [];
     

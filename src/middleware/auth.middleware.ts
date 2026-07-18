@@ -12,13 +12,22 @@ export const verifyUser = async (
 ) => {
     const userToken = req.cookies?.token
 
-    if (!userToken) throw new AppError("no token found", 400)
-    const decoad = jwt.verify(userToken, process.env.JWT_SECRET!) as { _id: string }
-    req.user = decoad
-   
+    // no token -> treat as guest, don't block the request
+    if (!userToken) {
+        req.user = null
+        return next()
+    }
+
+    try {
+        const decoad = jwt.verify(userToken, process.env.JWT_SECRET!) as { _id: string }
+        req.user = decoad
+    } catch (err) {
+        // invalid/expired token -> also treat as guest instead of throwing
+        req.user = null
+    }
+
     next()
 }
-
 
 
 export const verifyRole = (...roles: Roles[]) => async (
@@ -26,7 +35,10 @@ export const verifyRole = (...roles: Roles[]) => async (
     res: Response,
     next: NextFunction
 ) => {
-  
+
+    if (!req.user) {
+        throw new UnauthorizedError("Unauthorized...")
+    }
 
     const find_user_role = await userModel.findById(req.user._id)
 

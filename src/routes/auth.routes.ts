@@ -20,6 +20,11 @@ authRoutes
         loginController
     )
 
-authRoutes.route("/logout").get((req,res)=>{
-    res.clearCookie("token")
-})
+authRoutes.route("/logout").get((req, res) => {
+    res.clearCookie("token", {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+    });
+    res.status(200).json({ message: "Logged out" });
+});

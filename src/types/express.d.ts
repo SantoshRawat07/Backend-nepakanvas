@@ -4,11 +4,10 @@ import { Roles } from "../middleware/auth.middleware";
 declare global {
   namespace Express {
     interface Request {
-      user: {
-        _id: string;
+     user: { _id: string } | null;
+    }
       };
     }
-  }
-}
+  
 
 export {};
