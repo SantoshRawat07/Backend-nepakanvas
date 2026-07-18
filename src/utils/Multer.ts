@@ -83,4 +83,11 @@ export const upload_to_Cloudinary = async (
   }
 };
 
+export const uploadSingalCloudinary  = async(file:Express.Multer.File , folder:string="products"):Promise<UploadApiResponse> =>{
+  const result = await cloundinary.uploader.upload(file.path,{folder})
+  return result
+}
+
+
+
 export default cloundinary;

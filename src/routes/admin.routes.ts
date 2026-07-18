@@ -5,7 +5,8 @@ import { ordermailController } from "../controller/admin/order.mail.controller";
 import { postController } from "../controller/admin/post.controller";
 import { storage } from "../utils/Multer";
 import validateBody from "../middleware/zod.middleware";
-import { postSchema } from "../types/validation";
+import { postSchema, productSchema } from "../types/validation";
+import { getProductsByCategory, postProduct } from "../controller/admin/products.controller";
 
 
 export const adminRoutes = Router()
@@ -24,3 +25,18 @@ adminRoutes
         storage.array("photos", 3),
         validateBody(postSchema),
         postController)
+
+adminRoutes
+    .route("/products/:category")
+    .get(getProductsByCategory)
+
+
+adminRoutes
+    .route("/products")
+    .get(getProductsByCategory)
+    .post(
+        storage.single("photo"),
+        validateBody(productSchema),
+        postProduct
+    )
+

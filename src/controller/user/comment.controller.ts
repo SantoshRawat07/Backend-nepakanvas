@@ -16,6 +16,8 @@ export const commentController = asyncHandler(async (req, res) => {
         }, { new: true })
     return sendResponse(res, 200, "comment success", commentpost)
 })
+
+
 export const likeController = asyncHandler(async (req, res) => {
     const { postId } = req.body;
     const userId = req.user._id;
