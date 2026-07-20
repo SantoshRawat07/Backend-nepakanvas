@@ -7,10 +7,14 @@ import { storage } from "../utils/Multer";
 import validateBody from "../middleware/zod.middleware";
 import { postSchema, productSchema } from "../types/validation";
 import { getProductsByCategory, postProduct } from "../controller/admin/products.controller";
+import { meController } from "../controller/auth/me.controller";
 
 
 export const adminRoutes = Router()
 
+adminRoutes
+    .route("/me")
+    .get(meController)
 adminRoutes
     .route("/orders")
     .get(listOrdersController)

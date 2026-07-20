@@ -8,7 +8,7 @@ import AppError from "../../utils/AppErr";
 export const postController = asyncHandler(async (req, res) => {
     const userfile = req.files as Express.Multer.File[]
     const { title, content } = req.body
-    const author = req.user._id
+    const author = req.user!._id
     if (!author) throw new AppError("no user found")
     let cloud: UploadApiResponse[] = []
     if (userfile) {

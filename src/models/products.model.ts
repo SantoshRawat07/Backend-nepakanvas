@@ -5,6 +5,8 @@ export interface IProduct extends Document {
     title: string;
     price: number;
     category: string;
+    sizes?: string;
+    description: string;
     image: {
         public_id: string,
         url: string
@@ -30,6 +32,8 @@ const productSchema = new Schema<IProduct>(
             lowercase: true,
             index: true,
         },
+        sizes: { type: String, trim: true },
+        description: { type: String, trim: true },
         image: {
             public_id: String,
             url: String

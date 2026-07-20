@@ -3,6 +3,7 @@ import { registerController } from "../controller/auth/register.controller";
 import { loginController } from "../controller/auth/login.controller";
 import validateBody from "../middleware/zod.middleware";
 import { loginSchema, registerSchema } from "../types/validation";
+import { meController } from "../controller/auth/me.controller";
 
 export const authRoutes = Router()
 
@@ -13,7 +14,9 @@ authRoutes
         registerController
     )
 
-
+authRoutes
+    .route("/me")
+    .get(meController)
 authRoutes
     .route("/login")
     .post(validateBody(loginSchema),
