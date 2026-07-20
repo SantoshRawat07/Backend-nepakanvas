@@ -34,6 +34,8 @@ const ErrorMiddleware = (
         })
     }
 
+    console.log(err)
+
     return res.status(500).json({
         message: "Intenal Server Error",
         success: false,

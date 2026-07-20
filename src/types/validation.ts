@@ -40,3 +40,9 @@ export const commentSchema = z.object( {
 })
 
 
+export const productSchema = z.object({
+    title:z.string(),
+    price:z.coerce.number(),
+    category:z.string()
+})
+
