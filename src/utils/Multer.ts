@@ -29,14 +29,12 @@ export const storage = multer({
   },
 
   fileFilter(req, file, callback) {
-    const allowedTypes = ["image/jpeg", "image/png"];
-
-    if (allowedTypes.includes(file.mimetype)) {
-      callback(null, true);
-    } else {
-      callback(new AppError("only jpeg and png can be submitted"));
-    }
-  },
+  if (file.mimetype.startsWith("image/")) {
+    callback(null, true);
+  } else {
+    callback(new AppError("Only image files are allowed"));
+  }
+},
 });
 
 cloundinary.config({

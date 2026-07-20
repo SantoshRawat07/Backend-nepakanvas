@@ -6,6 +6,7 @@ import { adminRoutes } from "./src/routes/admin.routes"
 import {verifyRole, verifyUser } from "./src/middleware/auth.middleware"
 import { Roles } from "./src/types/types"
 import cookieParser from "cookie-parser"
+import { productsRoutes } from "./src/routes/product.routes"
 
 
 const app = express()
@@ -17,6 +18,7 @@ app.use(cookieParser())
 
 app.use("/api/auth",authRoutes)
 app.use("/api/user", userRoutes)
+app.use("/api/products", productsRoutes)  
 app.use("/api/admin",verifyUser, verifyRole(Roles.Admin), adminRoutes)
 
 export default app
