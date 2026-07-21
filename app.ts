@@ -7,6 +7,8 @@ import {verifyRole, verifyUser } from "./src/middleware/auth.middleware"
 import { Roles } from "./src/types/types"
 import cookieParser from "cookie-parser"
 import { productsRoutes } from "./src/routes/product.routes"
+import { checkoutRoutes } from "./src/routes/checkout.routes"
+import { paymentSettingsRoutes } from "./src/routes/payment.routes"
 
 
 const app = express()
@@ -20,5 +22,6 @@ app.use("/api/auth",authRoutes)
 app.use("/api/user", userRoutes)
 app.use("/api/products", productsRoutes)  
 app.use("/api/admin",verifyUser, verifyRole(Roles.Admin), adminRoutes)
-
+app.use("/api/checkout", checkoutRoutes)
+app.use("/api/payment-settings", paymentSettingsRoutes)
 export default app

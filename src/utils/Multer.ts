@@ -81,10 +81,29 @@ export const upload_to_Cloudinary = async (
   }
 };
 
-export const uploadSingalCloudinary  = async(file:Express.Multer.File , folder:string="products"):Promise<UploadApiResponse> =>{
-  const result = await cloundinary.uploader.upload(file.path,{folder})
-  return result
-}
+export const uploadSingalCloudinary = async (
+  file: Express.Multer.File,
+  folder: string = "products"
+): Promise<UploadApiResponse> => {
+  try {
+    const result = await cloundinary.uploader.upload(file.path, {
+      folder,
+      resource_type: "auto",
+    });
+
+    if (fs.existsSync(file.path)) {
+      fs.unlinkSync(file.path);
+    }
+
+    return result;
+  } catch (error) {
+    if (fs.existsSync(file.path)) {
+      fs.unlinkSync(file.path);
+    }
+
+    throw new AppError("Cloudinary upload failed", 500, error);
+  }
+};
 
 
 
