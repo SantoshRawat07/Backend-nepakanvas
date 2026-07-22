@@ -44,3 +44,23 @@ export const validateCoupon = asyncHandler(async (req: Request, res: Response) =
         totalAmount,
     });
 });
+
+export const listActiveCoupons = asyncHandler(async (req: Request, res: Response) => {
+    const coupons = await Coupon.find({ isActive: true }).sort({ createdAt: -1 });
+
+    const eligible = coupons.filter((c) => {
+        if (c.expiresAt && c.expiresAt.getTime() < Date.now()) return false;
+        if (c.usageLimit !== undefined && c.usedCount >= c.usageLimit) return false;
+        return true;
+    });
+
+    // Only expose what a customer-facing banner needs — not usedCount/usageLimit internals
+    const publicShape = eligible.map((c) => ({
+        code: c.code,
+        discountType: c.discountType,
+        discountValue: c.discountValue,
+        createdAt: c.createdAt,
+    }));
+
+    sendResponse(res, 200, "success", publicShape);
+});
