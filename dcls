@@ -1,0 +1,11 @@
+* [33md01873c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m add backend googlelogin
+* [33m2b024e5[m add goglelogin backend
+* [33md3e296c[m add goglelogin backend
+* [33ma0631da[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m backend complete
+* [33me8c019e[m order backend connect
+* [33m7f8c19d[m dashboard added
+* [33m3f3b671[m commit
+*   [33mfe9e1da[m Merge branch 'post' of https://github.com/SantoshRawat07/Backend-nepakanvas
+[32m|[m[33m\[m  
+[32m|[m * [33mc7c7075[m[33m ([m[1;31morigin/post[m[33m)[m added category
+* [33m|[m [33mfb7f91c[m frontend connect

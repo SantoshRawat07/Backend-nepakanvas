@@ -1,13 +1,17 @@
 import "express";
-import { Roles } from "../middleware/auth.middleware";
+import { IUser } from "./types";
+import { Types } from "mongoose";
 
 declare global {
   namespace Express {
+    interface User extends IUser {
+      _id: Types.ObjectId;
+    }
+
     interface Request {
-     user: { _id: string } | null;
+      user?: (IUser & { _id: Types.ObjectId }) | undefined;
     }
-      };
-    }
-  
+  }
+}
 
 export {};

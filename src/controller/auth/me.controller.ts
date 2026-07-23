@@ -9,6 +9,7 @@ interface DecodedToken {
     _id: string;
 }
 
+
 export const meController = asyncHandler(async (req: Request, res: Response) => {
     const token = req.cookies?.token;
 
@@ -25,6 +26,8 @@ export const meController = asyncHandler(async (req: Request, res: Response) => 
             userName: user.userName,
             email: user.email,
             role: user.role,
+            avatar:user.avatar,
+            isGoogleUser:user.isGoogleUser,
         },
     });
 });
