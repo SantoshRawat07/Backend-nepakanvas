@@ -11,6 +11,7 @@ import { adminRoutes } from "./src/routes/admin.routes"
 import { productsRoutes } from "./src/routes/product.routes"
 import { checkoutRoutes } from "./src/routes/checkout.routes"
 import { paymentSettingsRoutes } from "./src/routes/payment.routes"
+import { teamRoutes } from "./src/routes/team.routes"
 
 // middleware
 import { verifyRole, verifyUser } from "./src/middleware/auth.middleware"
@@ -43,6 +44,7 @@ app.use(passport.session())
 
 // ─── routes ───────────────────────────────────────────────────────────────────
 app.use("/api/auth", authRoutes)
+app.use("/api/teams", teamRoutes) 
 app.use("/api/user", userRoutes)
 app.use("/api/products", productsRoutes)
 app.use("/api/admin", verifyUser, verifyRole(Roles.Admin), adminRoutes)

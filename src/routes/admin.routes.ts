@@ -76,15 +76,13 @@ adminRoutes
     .delete(deleteOrder)
 adminRoutes
   .route("/teams")
-  .get(getAllTeamMembers)
   .post(storage.single("profileImage"), createTeam);
 
 adminRoutes
   .route("/teams/:id")
-  .get(getSingleTeamMember)
   .put(storage.single("profileImage"), updateTeamMember)
   .delete(deleteTeamMember);
-
+  
 adminRoutes.route("/coupons").get(listCoupons).post(createCoupon);
 adminRoutes.route("/coupons/:id/toggle").patch(toggleCoupon);
 adminRoutes.route("/coupons/:id").delete(deleteCoupon);
