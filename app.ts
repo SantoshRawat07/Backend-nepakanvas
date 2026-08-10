@@ -23,7 +23,8 @@ import "./config/password"
 const app = express()
 
 // ─── core middleware ───────────────────────────────────────────────────────────
-app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:3000", credentials: true }))
+app.use(cors({ origin: ["http://localhost:5173", "https://nepakanvass.vercel.app"],
+  credentials: true }))
 app.use(express.urlencoded({ extended: true }))
 app.use(express.json())
 app.use(cookieParser())
@@ -35,8 +36,9 @@ app.use(session({
   saveUninitialized: false,
   cookie: {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    maxAge: 24 * 60 * 60 * 1000  // 1 day
+    secure: true,
+    sameSite: "none",
+    maxAge: 24 * 60 * 60 * 1000  
   }
 }))
 app.use(passport.initialize())
