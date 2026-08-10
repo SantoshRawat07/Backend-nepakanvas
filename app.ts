@@ -23,7 +23,7 @@ import "./config/password"
 const app = express()
 
 // ─── core middleware ───────────────────────────────────────────────────────────
-app.use(cors({ origin: ["http://localhost:5173", "https://nepakanvass.vercel.app"],
+app.use(cors({ origin: ["http://localhost:3000", "https://nepakanvass.vercel.app"],
   credentials: true }))
 app.use(express.urlencoded({ extended: true }))
 app.use(express.json())
